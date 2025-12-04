@@ -23,7 +23,8 @@ const App = () => {
     if(index + 1 < trivias.length){
       setIndex(prev => prev + 1)
     }else{
-      alert(`A végeredményed:${index + 1}/${prevIsSuccess ? score + 1 : score}`)
+      const finalScore = prevIsSuccess ? score + 1 : score
+      alert(`A végeredményed:${index + 1}/${finalScore}`)
       window.location.reload()
     }
   }
@@ -38,7 +39,7 @@ const App = () => {
     <div>
       {trivias.length === 0 && <h1>Töltés...</h1>}
       <h1>Score: {index}/{score}</h1>
-      {trivias.length > 0 && <Trivia trivia={trivias[index]} nextQuestion={nextQuestion} />}
+      {trivias.length > 0 && <Trivia key={index} trivia={trivias[index]} nextQuestion={nextQuestion} />}
     </div>
   )
 }

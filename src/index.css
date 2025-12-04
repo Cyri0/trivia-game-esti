@@ -66,3 +66,13 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.success{
+  color: white;
+  background-color: rgb(71, 137, 71);
+}
+
+.fail{
+  color: white;
+  background-color: rgb(254, 96, 79);
+}
