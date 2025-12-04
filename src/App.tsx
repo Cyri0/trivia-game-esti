@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import Trivia from "./Trivia"
 
-const API_URL = "https://opentdb.com/api.php?amount=10&category=11&difficulty=easy"
+const API_URL = "https://opentdb.com/api.php?amount=3&category=11&difficulty=easy"
 
 export type TriviaType = {
   category: string,
@@ -12,6 +12,21 @@ export type TriviaType = {
 
 const App = () => {
   const [trivias, setTrivias] = useState<TriviaType[]>([])
+  const [index, setIndex] = useState(0)
+  const [score, setScore] = useState(0)
+
+  const nextQuestion = (prevIsSuccess: boolean) => {
+    if(prevIsSuccess){
+      setScore(prev => prev + 1)
+    }
+
+    if(index + 1 < trivias.length){
+      setIndex(prev => prev + 1)
+    }else{
+      alert(`A végeredményed:${index + 1}/${prevIsSuccess ? score + 1 : score}`)
+      window.location.reload()
+    }
+  }
 
   useEffect(()=>{
     fetch(API_URL)
@@ -22,8 +37,8 @@ const App = () => {
   return (
     <div>
       {trivias.length === 0 && <h1>Töltés...</h1>}
-      
-      {trivias.map(t => <Trivia {...t} />)}
+      <h1>Score: {index}/{score}</h1>
+      {trivias.length > 0 && <Trivia trivia={trivias[index]} nextQuestion={nextQuestion} />}
     </div>
   )
 }
